@@ -86,7 +86,7 @@ RENDER_API_KEY=…                      # optional: enables Render deploy sync  
 Then:
 
 ```powershell
-.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8016
 ```
 
 Migrations run automatically on startup (Alembic). The poller
@@ -97,7 +97,7 @@ Frontend:
 ```powershell
 cd frontend
 npm install
-npm run dev        # http://localhost:5173, /api proxied to :8000
+npm run dev        # http://localhost:5173, /api proxied to :8016
 ```
 
 On Windows, `start-backend.bat` / `start-frontend.bat` /

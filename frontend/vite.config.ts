@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
-// Dev only: /api is proxied to the FastAPI backend on :8000, so the
+// Dev only: /api is proxied to the FastAPI backend on :8016, so the
 // browser sees one origin (no CORS in dev). In production the API
 // base comes from VITE_API_URL (see src/lib/client.ts).
 export default defineConfig({
@@ -17,7 +17,7 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
-      "/api": "http://localhost:8000",
+      "/api": "http://localhost:8016",
     },
   },
   // Preview (production build) proxies the API the same way, so
@@ -25,7 +25,7 @@ export default defineConfig({
   preview: {
     port: 4173,
     proxy: {
-      "/api": "http://localhost:8000",
+      "/api": "http://localhost:8016",
     },
   },
   /* Round 7: split the heavy vendor deps out of the entry chunk.

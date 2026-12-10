@@ -9,7 +9,7 @@ skipped.
 
 Set DEVATLAS_OWNER_EMAIL in .env (the owner account email).
 Usage (from backend/, with the venv active, after seed_owner.py):
-    python scripts/seed_projects.py [--base-url http://localhost:8000]
+    python scripts/seed_projects.py [--base-url http://localhost:8016]
 """
 import argparse
 import json
@@ -34,7 +34,7 @@ OWNER_EMAIL = os.environ.get("DEVATLAS_OWNER_EMAIL", "")
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base-url", default="http://localhost:8000")
+    ap.add_argument("--base-url", default="http://localhost:8016")
     args = ap.parse_args()
     base = args.base_url.rstrip("/")
     password = os.environ.get("DEVATLAS_OWNER_PASSWORD")

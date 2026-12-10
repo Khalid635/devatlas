@@ -1,11 +1,11 @@
 """DB-backed probe against a RUNNING DevAtlas backend (default
-http://localhost:8000). Health-only checks are not enough: this
+http://localhost:8016). Health-only checks are not enough: this
 registers a throwaway user, verifies the email code from the dev
 outbox, logs in, calls /auth/me, creates/lists/archives a project,
 then deletes the probe user from the DB. Exit 0 = all green.
 
 Usage (from backend/, with the venv active):
-    python scripts/probe_neon.py [--base-url http://localhost:8000]
+    python scripts/probe_neon.py [--base-url http://localhost:8016]
 """
 import argparse
 import re
@@ -37,7 +37,7 @@ def check(name, ok, detail=""):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base-url", default="http://localhost:8000")
+    ap.add_argument("--base-url", default="http://localhost:8016")
     args = ap.parse_args()
     base = args.base_url.rstrip("/")
     email = f"probe-{int(time.time())}@example.com"

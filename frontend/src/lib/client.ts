@@ -8,7 +8,7 @@
  * sends the Origin header automatically.
  *
  * In dev, VITE_API_URL is unset and requests go to the same origin,
- * where Vite proxies /api to the FastAPI backend on :8000. In
+ * where Vite proxies /api to the FastAPI backend on :8016. In
  * production VITE_API_URL points at the Render backend.
  */
 const API_BASE = import.meta.env.VITE_API_URL ?? "";

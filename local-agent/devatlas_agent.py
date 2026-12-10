@@ -20,7 +20,7 @@ Usage:
     py -X utf8 devatlas_agent.py --once      # one cycle, then exit
 
 Config (JSON, see devatlas-agent.example.json):
-    backend_url   e.g. "http://127.0.0.1:8000"
+    backend_url   e.g. "http://127.0.0.1:8016"
     token         the one-time token from DevAtlas Settings
     interval_s    seconds between reports (default 60)
     services[]    {slug, kind: http|tcp, host, port, path,
@@ -246,7 +246,7 @@ def load_config(path: str) -> dict:
     config["token"] = token
     if not config.get("backend_url"):
         raise SystemExit("Config needs backend_url, e.g. "
-                         "\"http://127.0.0.1:8000\".")
+                         "\"http://127.0.0.1:8016\".")
     return config
 
 

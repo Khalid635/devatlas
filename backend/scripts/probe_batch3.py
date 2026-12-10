@@ -24,7 +24,7 @@ BACKEND_DIR = pathlib.Path(__file__).resolve().parent.parent
 ROOT = BACKEND_DIR.parent
 sys.path.insert(0, str(BACKEND_DIR))
 
-BASE = "http://localhost:8000"
+BASE = "http://localhost:8016"
 ORIGIN = "http://localhost:5173"
 OWNER_EMAIL = "khalidmasud22@gmail.com"
 UNVERIFIED = {"Expense Tracker API", "Movie Collection API", "ZARA"}
